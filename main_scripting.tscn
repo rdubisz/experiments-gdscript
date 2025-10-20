@@ -1,0 +1,86 @@
+[gd_scene load_steps=2 format=3 uid="uid://oefu7plcqdop"]
+
+[ext_resource type="Script" uid="uid://dpkwiwjjxi5r8" path="res://main_scripting.gd" id="1_lscoc"]
+
+[node name="MainScripting" type="Node2D" node_paths=PackedStringArray("labelHealthAsNode", "labelLevel")]
+script = ExtResource("1_lscoc")
+labelHealthAsNode = NodePath("MarginContainer/VBoxContainer/VBoxContainer/LabelHealth")
+labelLevel = NodePath("MarginContainer/VBoxContainer/VBoxContainer/LabelLevel")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="LabelHealth" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Welcome"
+horizontal_alignment = 1
+
+[node name="LabelLevel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+columns = 3
+
+[node name="ButtonFunctionParams" type="Button" parent="MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Function Params"
+
+[node name="ButtonSettingProperties" type="Button" parent="MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Setting Properties"
+
+[node name="ButtonRandoms" type="Button" parent="MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Randoms"
+
+[node name="ButtonArrays" type="Button" parent="MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Arrays"
+
+[node name="ButtonLoop" type="Button" parent="MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Loops"
+
+[node name="ButtonDictionaries" type="Button" parent="MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Dictionaries"
+
+[node name="ButtonEnums" type="Button" parent="MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Enums"
+
+[node name="ButtonDebugModeStuff" type="Button" parent="MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Debug Mode"
+
+[node name="ButtonTimer" type="Button" parent="MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Timer"
+
+[node name="ButtonSavingData" type="Button" parent="MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Saving data"
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="levelUp" from="." to="." method="_on_level_up"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/GridContainer/ButtonFunctionParams" to="." method="_on_button_function_params_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/GridContainer/ButtonSettingProperties" to="." method="_on_button_setting_properties_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/GridContainer/ButtonRandoms" to="." method="_on_button_randoms_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/GridContainer/ButtonArrays" to="." method="_on_button_arrays_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/GridContainer/ButtonLoop" to="." method="_on_button_loop_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/GridContainer/ButtonDictionaries" to="." method="_on_button_dictionaries_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/GridContainer/ButtonEnums" to="." method="_on_button_enums_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/GridContainer/ButtonDebugModeStuff" to="." method="_on_button_debug_mode_stuff_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/GridContainer/ButtonSavingData" to="." method="_on_button_saving_data_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
